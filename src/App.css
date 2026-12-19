@@ -1,18 +1,33 @@
 .page {
   min-height: 100vh;
   display: flex;
-  align-items: center;    
+  align-items: center;
   justify-content: center;
+  gap: 100px;
+}
+
+
+.box {
+  width: 1200px;
+  height: 750px;
+  background: transparent;
+  border: 5px solid #000;
+  border-radius: 12px;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  gap: 100px;
 }
 
 .photo-box {
-  width: 280px;
-  height: 280px;
+  width: 450px;
+  height: 600px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: #fff;
-  border: 5px solid #000000;
+  border: 5px solid #000;
   border-radius: 12px;
   cursor: pointer;
 }
@@ -27,7 +42,7 @@
 .photo-plus::after {
   content: '';
   position: absolute;
-  background: #000000;
+  background: #000;
   border-radius: 2px;
 }
 

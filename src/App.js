@@ -1,5 +1,8 @@
-
 import './App.css';
+
+function Box({ children }) {
+  return <div className="box">{children}</div>;
+}
 
 function Photo({ onClick, label = 'Add photo' }) {
   return (
@@ -11,9 +14,12 @@ function Photo({ onClick, label = 'Add photo' }) {
 
 function Full() {
   return (
-    <div className="page">
+      <div className="page">
+      <Box>
       <Photo onClick={() => console.log('add photo')} />
-    </div>
+      <Photo onClick={() => console.log('add photo')} />
+      </Box>
+      </div>
   );
 }
 
