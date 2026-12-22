@@ -4,6 +4,47 @@ import './App.css';
 function Box({ children }) {
   return <div className="box">{children}</div>;
 }
+function FlipBook ({ pages })  {
+ const [current, setCurrent] = useState(0);
+ const last = pages.length - 1;
+
+ return (
+  <div className = "flipbook-wrapper">
+   <div className = "flipbook">
+    {pages.map((content, i) => (
+     <div
+	key={i}
+        className={'page ${i < current ? "flipped : ""}'}
+	style={{zIndex: pages.length - i }}
+	ref={(el) => {
+	 if (el) el.insert = i != current;
+	}}
+	>
+	 {content}
+	</div>
+	))}
+	</div>
+
+     <div className="controls">
+      <button
+       onClick={() => setCurrent((c) => Math.max(c - 1, 0))}
+       disabled={current === 0 }
+      >
+       Previous
+      </button>
+      <span>
+      {current + 1} / {pages.length} 
+      </span>
+      <button
+       onClick={() => setCurrent((c) => Math.min(c + 1, last))}
+       disables={current === last}
+      >
+       Next
+       </button>
+      </div>
+      </div>
+      );
+      }
 
 function Photo({ onAdd, label = 'Add photo' }) {
   const inputRef = useRef(null); // creates ref, points to hidden file inpit, button can open it
