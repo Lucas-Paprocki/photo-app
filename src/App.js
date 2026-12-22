@@ -1,6 +1,9 @@
 import { useRef, useState } from 'react';
 import './App.css';
 
+const PAGE_COUNT = 10;
+
+
 function Box({ children }) {
   return <div className="box">{children}</div>;
 }
@@ -103,14 +106,15 @@ function Photo({ onAdd, label = 'Add photo' }) {
 }
 
 function Full() {
-  return (
-    <div className="page">
+  const pages = Array.from({ length: PAGE_COUNT }, () => (
       <Box>
         <Photo onAdd={(file) => console.log('added', file)} />
         <Photo onAdd={(file) => console.log('added', file)} />
       </Box>
-    </div>
-  );
+  ));
+
+
+  return <FlipBook pages={pages} />;
 }
 
 export default Full;

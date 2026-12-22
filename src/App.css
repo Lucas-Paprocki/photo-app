@@ -1,27 +1,48 @@
-.page {
+.flipbook-wrapper {
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 100px;
+  gap: 16px;
 }
 
+.flipbook {
+  position: relative;
+  width: min(95vw, 1800px, calc((100vh - 80px) * 1.8));
+  aspect-ratio: 9 / 5;
+  perspective: 2000px;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: left center;
+  transition: transform 0.6s ease-in-out, visibility 0s;
+}
+
+.page.flipped {
+  transform: rotateY(-90deg);
+  visibility: hidden;
+  transition: transform 0.6s ease-in-out, visibility 0s 0.6s;
+}
 
 .box {
-  width: 1800px;
-  height: 1000px;
-  background: transparent;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
   border: 5px solid #000;
+  display: flex;
   justify-content: center;
   align-items: center;
-  box-sizing: border-box;
-  display: flex;
-  gap: 100px;
+  gap: 5.5%;
 }
 
 .photo-box {
-  width: 750px;
-  height: 900px;
+  width: 41.7%; /* was 750px of 1800px */
+  height: 90%; /* was 900px of 1000px */
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -38,7 +59,7 @@
 
 .photo-plus::before,
 .photo-plus::after {
-  content: '';
+  content: "";
   position: absolute;
   background: #000;
   border-radius: 2px;
@@ -69,44 +90,24 @@
   background: #eee;
 }
 
-/* once an image is added: drop the border and background, let the image fill the slot */
 .photo-box.has-image {
   padding: 0;
   border: none;
   background: transparent;
-  overflow: hidden; /* clips the image to the rounded corners */
+  overflow: hidden;
 }
 
 .photo-image {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* fills the slot, cropping if the ratio differs */
+  object-fit: cover;
   display: block;
-}
-.flipbook-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-.flipbook {
-  position: relative;
-  width: min(90vw, 400px);
-  aspect-ratio: 3 / 4;
-  perspective: 1000px;
-}
-/* Swing the page out of the way, then hide it once the turn finishes */
-.page.flipped {
-  transform: rotateY(-90deg);
-  visibility: hidden;
-  transition: transform 0.6s ease-in-out, visibility 0s 0.6s;
 }
 
 .controls {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 100px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -115,3 +116,8 @@
     transition: none;
   }
 }
+
+body {
+  margin: 0;
+}
+
