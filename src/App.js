@@ -1,26 +1,27 @@
 import { useRef, useState } from 'react';
 import './App.css';
 
-const PAGE_COUNT = 10;
+const PAGE_COUNT = 10; // sets total pages for book
 
 
 function Box({ children }) {
-  return <div className="box">{children}</div>;
+  return <div className="box">{children}</div>; 
 }
-function FlipBook ({ pages })  {
- const [current, setCurrent] = useState(0);
- const last = pages.length - 1;
+
+function FlipBook ({ pages })  { // definition, pages being an array 
+ const [current, setCurrent] = useState(0); // stores index of visible page, starts at zero 
+ const last = pages.length - 1; // index of last page, which is 9 
 
  return (
   <div className = "flipbook-wrapper">
    <div className = "flipbook">
-    {pages.map((content, i) => (
+    {pages.map((content, i) => ( // loops through the array, makes one div per page. content is what is on the page and i is the position 
      <div
-	key={i}
-        className={'page ${i < current ? "flipped : ""}'}
-	style={{zIndex: pages.length - i }}
+	key={i} // lets react tell the pages apart from eachother 
+        className={'page ${i < current ? "flipped : ""}'} // pages before the current one get flipped 
+	style={{zIndex: pages.length - i }} 
 	ref={(el) => {
-	 if (el) el.insert = i != current;
+	 if (el) el.inert = i != current;
 	}}
 	>
 	 {content}
