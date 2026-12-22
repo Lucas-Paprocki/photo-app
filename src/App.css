@@ -8,11 +8,10 @@
 
 
 .box {
-  width: 1200px;
-  height: 750px;
+  width: 1800px;
+  height: 1000px;
   background: transparent;
   border: 5px solid #000;
-  border-radius: 12px;
   justify-content: center;
   align-items: center;
   box-sizing: border-box;
@@ -21,14 +20,13 @@
 }
 
 .photo-box {
-  width: 450px;
-  height: 600px;
+  width: 750px;
+  height: 900px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: #fff;
   border: 5px solid #000;
-  border-radius: 12px;
   cursor: pointer;
 }
 
