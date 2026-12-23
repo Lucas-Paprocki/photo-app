@@ -1,6 +1,79 @@
 import { useRef, useState } from 'react';
 import './App.css';
 
+function escapeHtml(text) {
+  return text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+async function toDataUrl(blobUrl) {
+ const blob = await (await fetch(blobUrl)).blob();
+ return new Promise ((resolve, reject) => {
+  const reader = new FileReader();
+  reader.onload = () => resolve(reader.result);
+  reader.onerror = () => reject(reader.error);
+  reader.readAsDataURL(blob);
+ });
+}
+
+async function toHtml(title) {
+ const sections = [];
+
+ for (const [i, page] of document.querySelectorAll('.pages .page').entries()) {
+  const figures = [];
+
+  for (const column of page.querySelectorAll('.photo-column')) {
+   const img = column.querySelector('.photo-image');	  
+   const text = column.querySelector('.description').value;
+   if (!img && !text.trim()) continue;	  
+
+   const photo = img
+        ? `<img src="${await toDataUrl(img.src)}" alt="${escapeHtml(img.alt)}">`
+        : '';
+      figures.push(`<figure>${photo}<figcaption>${escapeHtml(text)}</figcaption></figure>`);
+    }
+
+    if (figures.length) {
+      sections.push(`<h2>Page ${i + 1}</h2>\n<section>${figures.join('\n')}</section>`);
+    }
+
+}
+
+ return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escapeHtml(title)}</title>
+<style>
+  import './App.css';
+</style>
+</head>
+<body>
+<h1>${escapeHtml(title)}</h1>
+${sections.join('\n')}
+</body>
+</html>`;
+}
+
+async function saveAsHtml(title = 'Photo Book') {
+ const blob = new Blob([await toHtml(title)], { type: 'text/html;charset=utf-8' });
+ const url = URL.createObjectURL(blob);
+
+ const a = document.createElement('a');
+ a.href = url;
+ a.download = `${title.replace(/[\\/:*?"<>|]/g, '_')}.html`;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+
+URL.revokeObjectURL(url);
+
+}
+
 const PAGE_COUNT = 10; // change this to add or remove pages
 
 function Box({ children }) {
@@ -38,6 +111,7 @@ function Pages({ pages }) {
         >
           Next
         </button>
+        <button onClick={() => saveAsHtml()}>Save as HTML</button>
       </div>
     </div>
   );
@@ -85,7 +159,11 @@ function Photo({ onAdd, label = 'Add photo' }) {
           <span className="photo-plus" aria-hidden="true" />
         )}
       </button>
-      <textarea>
+      <textarea
+      className="description"
+      placeholder="Description"
+      aria-label="Photo description"
+      >
       description 	  
       </textarea>  
       <input
@@ -113,5 +191,4 @@ function Full() {
 
   return <Pages pages={pages} />;
 }
-
 export default Full;
