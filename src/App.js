@@ -69,6 +69,7 @@ function Photo({ onAdd, label = 'Add photo' }) {
 
   return (
     <>
+      <div className ="photo-column">	   
       <button
         type="button"
         className={`photo-box${image ? ' has-image' : ''}${isDragging ? ' dragging' : ''}`}
@@ -84,7 +85,9 @@ function Photo({ onAdd, label = 'Add photo' }) {
           <span className="photo-plus" aria-hidden="true" />
         )}
       </button>
-
+      <textarea>
+      description 	  
+      </textarea>  
       <input
         ref={inputRef}
         type="file"
@@ -93,8 +96,9 @@ function Photo({ onAdd, label = 'Add photo' }) {
         onChange={(e) => {
           setFile(e.target.files);
           e.target.value = ''; // lets you pick the same file again
-        }}
+        }}  
       />
+    </div>	  
     </>
   );
 }

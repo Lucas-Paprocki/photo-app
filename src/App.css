@@ -29,9 +29,27 @@
   gap: 5.5%;
 }
 
+.photo-column {
+  width: 41.7%;
+  height: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.description {
+  width: 100%;
+  height: 15%;
+  box-sizing: border-box;
+  resize: none;
+  font: inherit;
+}
+
 .photo-box {
-  width: 41.7%; /* was 750px of 1800px */
-  height: 90%; /* was 900px of 1000px */
+  width: 100%;
+  flex: 1; /* takes the height the description leaves */
+  min-height: 0;
+  position: relative;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -89,6 +107,8 @@
 }
 
 .photo-image {
+  position: absolute; /* so a large photo cannot stretch the page */
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
